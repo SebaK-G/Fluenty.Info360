@@ -1877,3 +1877,88 @@ input[type="checkbox"] {
 		margin: 12px auto 0;
 	}
 }
+
+
+/* ===== HEADER EN EL CELULAR: hasta 799px de ancho =====
+   El header es el componente que pasamos tal cual del Figma (está pensado para la compu),
+   así que en vez de cambiarlo, acá solo lo acomodamos para el celular:
+   el logo a la izquierda, Salir arriba a la derecha y los botones del menú abajo, centrados. */
+
+@media (max-width: 799px) {
+	/* relative: así el usuario se ubica con absolute adentro del header.
+	   En el celular no queda pegado arriba porque taparía media pantalla */
+	.encabezado {
+		position: relative;
+		display: block;
+		height: auto;
+		padding: 10px 4%;
+	}
+
+	.logo {
+		font-size: 22px;
+		line-height: normal;
+	}
+
+	.logo img {
+		width: 32px;
+		height: 32px;
+	}
+
+	/* Los botones son inline-block: se acomodan como palabras y bajan de renglón solos */
+	.menu {
+		display: block;
+		text-align: center;
+		margin-top: 8px;
+	}
+
+	.menu a {
+		display: inline-block;
+		min-width: 0;
+		min-height: 0;
+		font-size: 14px;
+		padding: 7px 12px;
+		margin: 3px 1px;
+	}
+
+	/* Salir arriba a la derecha, en la misma línea que el logo. El nombre no entra: se esconde */
+	.usuario {
+		position: absolute;
+		top: 13px;
+		right: 4%;
+		margin-top: 0;
+	}
+
+	.usuario p {
+		display: none;
+	}
+
+	.salir {
+		padding: 4px 10px;
+		font-size: 13px;
+	}
+
+	/* "Te lleva 2 minutos" de los formularios, también arriba a la derecha */
+	.encabezado .ayuda {
+		position: absolute;
+		top: 20px;
+		right: 4%;
+	}
+
+	/* Landing: solo se ve Ingresar, arriba a la derecha */
+	.menu-landing {
+		position: absolute;
+		top: 10px;
+		right: 4%;
+		display: block;
+		margin-top: 0;
+	}
+
+	.menu-landing .solo-compu {
+		display: none;
+	}
+
+	.menu-landing .boton {
+		min-width: 0;
+		padding: 6px 16px;
+	}
+}
