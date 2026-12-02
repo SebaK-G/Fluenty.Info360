@@ -176,7 +176,19 @@ input[type="checkbox"] {
 	background-color: #d90000;
 	color: #ffffff;
 }
-
+/* El círculo con la inicial del nombre (en el Figma es la foto del usuario) */
+.inicial {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background-color: #0b1ca6;
+	color: #ffffff;
+	font-size: 16px;
+	font-weight: bold;
+}
 .encabezado .ayuda {
 	font-weight: bold;
 }
@@ -1960,5 +1972,66 @@ input[type="checkbox"] {
 	.menu-landing .boton {
 		min-width: 0;
 		padding: 6px 16px;
+	}
+}
+/* ===== HERRAMIENTAS PRINCIPALES (Home del jefe): el componente que pasamos del Figma =====
+   Los colores, sombras, letras y bordes están en el style="..." que dio el Figma.
+   Acá solo está cómo se acomodan (en el Figma estaban con position: absolute y medidas fijas). */
+
+/* La tarjeta blanca: el título arriba y las herramientas abajo */
+.herramientas-figma {
+	padding: 22px 4% 30px 4%;
+}
+
+/* El ícono y "Herramientas principales", centrados en una línea */
+.herramientas-figma-titulo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin-bottom: 26px;
+	text-align: center;
+}
+
+/* En el celular, una herramienta abajo de la otra (en la compu, dos columnas) */
+.herramientas-figma-grilla {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 22px;
+}
+
+/* Cada herramienta: en el celular el texto arriba y el botón abajo */
+.herramienta-figma {
+	padding: 26px 30px;
+}
+
+.herramienta-figma-texto {
+	display: grid;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+@media (min-width: 800px) {
+	.herramientas-figma {
+		padding: 22px 4% 40px 4%;
+	}
+
+	.herramientas-figma-grilla {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	/* En la compu, el texto a la izquierda y el botón a la derecha, como en el Figma */
+	.herramienta-figma {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		padding: 30px 39px;
+	}
+
+	/* El texto ocupa el 70%, así al botón siempre le queda lugar y no se aplasta */
+	.herramienta-figma-texto {
+		width: 70%;
+		margin-bottom: 0;
 	}
 }

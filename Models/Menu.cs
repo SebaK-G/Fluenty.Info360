@@ -12,6 +12,8 @@ public class Menu
     public int IdCursoPropio { get; set; }
     // Nombre y apellido que se ven a la derecha del menú
     public string Nombre { get; set; }
+    // La primera letra del nombre, para el círculo que va en lugar de la foto (como en el Figma)
+    public string Inicial { get; set; }
 
     public static Menu Armar(int idUsuario, int idRango, bool esDueno)
     {
@@ -21,6 +23,11 @@ public class Menu
         menu.Gestiona = bd.ContarRangosAbajo(idRango) > 0;
         Usuarios usuario = bd.TraerEmpleado(idUsuario);
         menu.Nombre = usuario.Nombre + " " + usuario.Apellido;
+        menu.Inicial = "";
+        if (!Funciones.EstaVacio(usuario.Nombre))
+        {
+            menu.Inicial = Funciones.Limpiar(usuario.Nombre).Substring(0, 1).ToUpper();
+        }
         List<CursoInscripto> misCursos = bd.TraerCursosUsuario(idUsuario);
         menu.CantidadCursos = misCursos.Count;
         if (misCursos.Count == 1)

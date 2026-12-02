@@ -27,7 +27,7 @@
         }
     </nav>
     <div class="usuario">
-        <p>👤 @ViewBag.Menu.Nombre</p>
+        <span class="inicial">@ViewBag.Menu.Inicial</span><p>@ViewBag.Menu.Nombre</p>
         <a class="salir" href='@Url.Action("Salir", "Home")'>Salir</a>
     </div>
 </header>
@@ -145,32 +145,61 @@
     <!-- ===== Herramientas de quien no tiene rangos abajo ===== -->
     @if (!ViewBag.Gestiona)
     {
-        <section class="tarjeta herramientas">
-            <h2>Herramientas para tu aprendizaje</h2>
-            <div class="grilla-2">
-                @if (ViewBag.MisCursos.Count > 0)
-                {
-                    <div class="caja fila">
-                        <div>
-                            <h3>Mi curso</h3>
-                            <p class="ayuda">Revisá las unidades y los objetivos de tu capacitación.</p>
-                        </div>
-                        <a class="boton" href='@Url.Action("Ver", "Curso", new { IdCurso = ViewBag.MisCursos[0].IdCurso })'>Ver unidades</a>
+        <section class="herramientas-figma" style="background: white; border-radius: 20px">
+            <div class="herramientas-figma-titulo">
+                <!-- El ícono de los cuatro cuadraditos, tal cual el Figma -->
+                <div style="width: 29px; height: 29px; position: relative">
+                    <div style="width: 16.70px; height: 16.70px; left: 0px; top: 11.82px; position: absolute; overflow: hidden">
+                        <div style="width: 9.74px; height: 9.74px; left: 3.48px; top: 3.48px; position: absolute; background: #012984"></div>
                     </div>
-                }
-                <div class="caja fila">
-                    <div>
-                        <h3>Explorar nuevos cursos</h3>
-                        <p class="ayuda">Encontrá cursos que armaron otros equipos.</p>
+                    <div style="width: 16.70px; height: 16.70px; left: 11.83px; top: 11.82px; position: absolute; overflow: hidden">
+                        <div style="width: 9.74px; height: 9.74px; left: 3.48px; top: 3.48px; position: absolute; background: #012984"></div>
                     </div>
-                    <a class="boton" href='@Url.Action("Buscar", "CursoPublico")'>Buscar</a>
+                    <div style="width: 16.70px; height: 16.70px; left: 0px; top: 0px; position: absolute; overflow: hidden">
+                        <div style="width: 9.74px; height: 9.74px; left: 3.48px; top: 3.48px; position: absolute; background: #012984"></div>
+                    </div>
+                    <div style="width: 17.39px; height: 16px; left: 8.35px; top: 8.82px; position: absolute; transform: rotate(-45deg); transform-origin: top left; overflow: hidden">
+                        <div style="width: 13.77px; height: 13.77px; left: 4.92px; top: 4.92px; position: absolute; background: #012984"></div>
+                    </div>
                 </div>
-                <div class="caja fila">
-                    <div>
-                        <h3>Asistente IA</h3>
-                        <p class="ayuda">Preguntale a la IA cómo usarla en tu trabajo.</p>
+                <div style="color: black; font-size: 32px; font-family: Ubuntu, Arial, sans-serif; font-weight: 500; line-height: 36px; word-wrap: break-word">Herramientas principales</div>
+            </div>
+            <div class="herramientas-figma-grilla">
+                <div class="herramienta-figma" style="background: #F3F4F6; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); border-radius: 20px">
+                    <div class="herramienta-figma-texto">
+                        <div style="color: black; font-size: 24px; font-family: Ubuntu, Arial, sans-serif; font-weight: 700; line-height: 24px; word-wrap: break-word">Crear curso con IA</div>
+                        <div style="color: black; font-size: 20px; font-family: Ubuntu, Arial, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">Generá cursos completos con IA adaptados al rol y puesto en segundos.</div>
                     </div>
-                    <a class="boton" href='@Url.Action("Index", "Asistente")'>Preguntar</a>
+                    <a data-property-1="Rest" data-property-2="Size small" href='@Url.Action("Index", "Curso")' style="width: 146px; box-sizing: border-box; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #010994; overflow: hidden; border-radius: 7px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; text-decoration: none">
+                        <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: white; font-size: 20px; font-family: Ubuntu, Arial, sans-serif; font-weight: 500; line-height: 20px; word-wrap: break-word">Generar</div>
+                    </a>
+                </div>
+                <div class="herramienta-figma" style="background: #F3F4F6; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); border-radius: 20px">
+                    <div class="herramienta-figma-texto">
+                        <div style="color: black; font-size: 24px; font-family: Ubuntu, Arial, sans-serif; font-weight: 700; line-height: 24px; word-wrap: break-word">Calcular ahorro y rendimiento</div>
+                        <div style="color: black; font-size: 20px; font-family: Ubuntu, Arial, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">Calculá horas ahorradas y retorno en capacitación técnica.</div>
+                    </div>
+                    <a data-property-1="Rest" data-property-2="Size small" href='@Url.Action("Index", "Calculadora")' style="width: 146px; box-sizing: border-box; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #010994; overflow: hidden; border-radius: 7px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; text-decoration: none">
+                        <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: white; font-size: 20px; font-family: Ubuntu, Arial, sans-serif; font-weight: 500; line-height: 20px; word-wrap: break-word">Calcular</div>
+                    </a>
+                </div>
+                <div class="herramienta-figma" style="background: #F3F4F6; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); border-radius: 20px">
+                    <div class="herramienta-figma-texto">
+                        <div style="color: black; font-size: 24px; font-family: Ubuntu, Arial, sans-serif; font-weight: 700; line-height: 24px; word-wrap: break-word">Explorar nuevos cursos</div>
+                        <div style="color: black; font-size: 20px; font-family: Ubuntu, Arial, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">Encontrá información y capacitaciones rápidamente en el catálogo incorporativo.</div>
+                    </div>
+                    <a data-property-1="Rest" data-property-2="Size small" href='@Url.Action("Buscar", "CursoPublico")' style="width: 146px; box-sizing: border-box; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #010994; overflow: hidden; border-radius: 7px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; text-decoration: none">
+                        <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: white; font-size: 20px; font-family: Ubuntu, Arial, sans-serif; font-weight: 500; line-height: 20px; word-wrap: break-word">Buscar</div>
+                    </a>
+                </div>
+                <div class="herramienta-figma" style="background: #F3F4F6; box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); border-radius: 20px">
+                    <div class="herramienta-figma-texto">
+                        <div style="color: black; font-size: 24px; font-family: Ubuntu, Arial, sans-serif; font-weight: 700; line-height: 24px; word-wrap: break-word">Visualizar empleados</div>
+                        <div style="color: black; font-size: 20px; font-family: Ubuntu, Arial, sans-serif; font-weight: 400; line-height: 24px; word-wrap: break-word">Sigue el progreso de tus empleados, ratios de finalizacion y horas de práctica.</div>
+                    </div>
+                    <a data-property-1="Rest" data-property-2="Size small" href='@Url.Action("Index", "Empleados")' style="width: 146px; box-sizing: border-box; padding-left: 24px; padding-right: 24px; padding-top: 16px; padding-bottom: 16px; background: #010994; overflow: hidden; border-radius: 7px; justify-content: center; align-items: center; gap: 10px; display: inline-flex; text-decoration: none">
+                        <div style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: white; font-size: 20px; font-family: Ubuntu, Arial, sans-serif; font-weight: 500; line-height: 20px; word-wrap: break-word">Seguir</div>
+                    </a>
                 </div>
             </div>
         </section>
