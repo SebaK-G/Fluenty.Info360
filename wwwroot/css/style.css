@@ -1747,6 +1747,8 @@ input[type="checkbox"] {
 	.acceso {
 		grid-template-columns: 1fr 1fr;
 		padding: 10px;
+		margin-bottom: 10%;
+		margin-top: 10%;
 	}
 
 	.tarjeta {
